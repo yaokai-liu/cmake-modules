@@ -16,6 +16,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     add_compile_options(
             $<$<CONFIG:Debug>:-O0>
             $<$<CONFIG:Debug>:-g3>
+            $<$<CONFIG:Debug>:-Wno-unused-function>
             $<$<CONFIG:Debug>:-Wno-unused-parameter>
             $<$<CONFIG:Debug>:-Wno-unused-variable>
             $<$<CONFIG:Debug>:-Wno-unused-const-variable>
