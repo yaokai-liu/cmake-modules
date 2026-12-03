@@ -88,26 +88,23 @@ function(setup_c_testing TARGET_NAME)
         )
 
         set(_unittest_target "${_prefix}unittest")
-        add_executable(${_unittest_target} "${_test_dir}/test.c" ${_testcase_src})
 
-        target_compile_definitions(${_unittest_target} PRIVATE "_TEST_LOCAL_API_")
-
-        target_include_directories(${_unittest_target} PRIVATE "${_test_dir}/testcases")
-
-        target_link_libraries(${_unittest_target} PRIVATE check ${TARGET_NAME} ${ARG_DEPENDENCIES})
-
-        if(GITHUB_CI)
-            target_link_libraries(${_unittest_target} PRIVATE subunit)
-        endif()
-
-        add_test(NAME "${_prefix}UnitTests" COMMAND $<TARGET_FILE:${_unittest_target}>)
-
-        if(UNIX AND NOT APPLE AND CMAKE_PREFIX_PATH)
-            string(REPLACE ";" "/lib:" _ld_paths "${CMAKE_PREFIX_PATH}")
-            set_tests_properties("${_prefix}UnitTests" PROPERTIES
-                    ENVIRONMENT "LD_LIBRARY_PATH=${_ld_paths}/lib:$ENV{LD_LIBRARY_PATH}"
-            )
-        endif()
+        if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${_test_dir}/test.c")
+            add_executable(${_unittest_target} "${_test_dir}/test.c" ${_testcase_src})
+            target_compile_definitions(${_unittest_target} PRIVATE "_TEST_LOCAL_API_")
+            target_include_directories(${_unittest_target} PRIVATE "${_test_dir}/testcases")
+            target_link_libraries(${_unittest_target} PRIVATE check ${TARGET_NAME} ${ARG_DEPENDENCIES})
+            if(GITHUB_CI)
+                target_link_libraries(${_unittest_target} PRIVATE subunit)
+            endif()
+            add_test(NAME "${_prefix}UnitTests" COMMAND $<TARGET_FILE:${_unittest_target}>)
+            if(UNIX AND NOT APPLE AND CMAKE_PREFIX_PATH)
+                string(REPLACE ";" "/lib:" _ld_paths "${CMAKE_PREFIX_PATH}")
+                set_tests_properties("${_prefix}UnitTests" PROPERTIES
+                        ENVIRONMENT "LD_LIBRARY_PATH=${_ld_paths}/lib:$ENV{LD_LIBRARY_PATH}"
+                )
+            endif()
+        endif ()
     endif()
 
     if(_build_type_upper STREQUAL "DEBUG" OR BUILD_TYPE_UPPER STREQUAL "DEBUG")
