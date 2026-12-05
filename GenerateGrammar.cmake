@@ -80,6 +80,7 @@ function(generate_grammar)
             "${ARG_AUTOMATON_DIR}"
             "${ARG_TEMPLATE_DIR}"
             "${ARG_GENERATED_DIR}"
+            "${GRAMMAR_ENTRY}"
             RESULT_VARIABLE CODEGEN_RESULT
             OUTPUT_VARIABLE CODEGEN_OUTPUT
             ERROR_VARIABLE CODEGEN_ERROR
