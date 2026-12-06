@@ -24,9 +24,6 @@ function(generate_grammar)
     if(NOT ARG_GENERATED_DIR)
         set(ARG_GENERATED_DIR "${ARG_WORKING_DIR}/grammar/generated")
     endif()
-    if(NOT ARG_TEMPLATE_DIR)
-        set(ARG_TEMPLATE_DIR "${ARG_WORKING_DIR}/template")
-    endif()
     if(NOT ARG_AUTOMATON_GEN_DIR)
         set(ARG_AUTOMATON_GEN_DIR "${ARG_WORKING_DIR}/liu-${PROJECT_NAME}")
     endif()
@@ -78,7 +75,6 @@ function(generate_grammar)
             COMMAND "${Python_EXECUTABLE}"
             "${ARG_SOURCE_GEN_DIR}/codegen.py"
             "${ARG_AUTOMATON_DIR}"
-            "${ARG_TEMPLATE_DIR}"
             "${ARG_GENERATED_DIR}"
             "${GRAMMAR_ENTRY}"
             RESULT_VARIABLE CODEGEN_RESULT
